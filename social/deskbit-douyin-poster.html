@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskbit 抖音推广图</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1152px; height: 1536px; overflow: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #f4f3f1;
+    }
+    .poster { position: relative; width: 1152px; height: 1536px; overflow: hidden; }
+    .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(247,247,248,.72) 0%, rgba(247,247,248,.18) 37%, transparent 56%, rgba(18,22,24,.14) 100%);
+    }
+    .content { position: absolute; inset: 0; padding: 82px 84px; }
+    .brand { display: flex; align-items: center; gap: 20px; color: #22282b; font-size: 32px; font-weight: 760; letter-spacing: -.02em; }
+    .brand img { width: 70px; height: 70px; border-radius: 17px; box-shadow: 0 9px 22px rgba(19,27,30,.18); }
+    h1 { margin: 48px 0 0; max-width: 910px; color: #171b1e; font-size: 92px; line-height: 1.10; letter-spacing: -.055em; font-weight: 850; }
+    h1 .highlight {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+    }
+    h1 .highlight::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: -8px; right: -8px; bottom: 5px; height: 25px;
+      border-radius: 9px;
+      background: rgba(254, 218, 77, .82);
+      transform: rotate(-1.2deg);
+    }
+    .subtitle { margin-top: 26px; color: #4b5357; font-size: 34px; line-height: 1.5; font-weight: 600; letter-spacing: -.02em; }
+    .chips { position: absolute; left: 84px; right: 84px; bottom: 80px; display: flex; gap: 14px; align-items: center; }
+    .chip { padding: 15px 22px; border: 1px solid rgba(255,255,255,.75); border-radius: 999px; background: rgba(29,35,38,.84); color: white; font-size: 24px; font-weight: 650; box-shadow: 0 8px 24px rgba(14,20,23,.18); backdrop-filter: blur(14px); }
+    .url { margin-left: auto; padding: 15px 21px; border-radius: 16px; background: rgba(255,255,255,.9); color: #22282b; font-size: 19px; font-weight: 650; box-shadow: 0 8px 24px rgba(14,20,23,.12); }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <img class="photo" src="deskbit-douyin-base.png" alt="">
+    <div class="veil"></div>
+    <section class="content">
+      <div class="brand"><img src="../Assets/Deskbit-icon.png" alt="">Deskbit</div>
+      <h1>把待办贴在桌面，<br><span class="highlight">抬眼就能看见</span></h1>
+      <p class="subtitle">轻量原生 macOS 便签 · 自动整理 · 本地保存</p>
+      <div class="chips">
+        <span class="chip">无需账号</span>
+        <span class="chip">四种配色</span>
+        <span class="chip">一键置顶</span>
+        <span class="url">deskbit.tonyjianchina.chatgpt.site</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

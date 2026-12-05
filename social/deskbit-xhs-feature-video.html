@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, initial-scale=1">
+  <title>Deskbit 小红书核心功能视频</title>
+  <style>
+    :root {
+      --ink:#171d20;
+      --muted:#657076;
+      --yellow:#fef49c;
+      --blue:#adf4ff;
+      --mint:#b2ffa1;
+      --pink:#ffc7c7;
+      --duration:20s;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f3f2ed;color:var(--ink);font-family:"Avenir Next","PingFang SC","Hiragino Sans GB",sans-serif}
+    .film{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 92% 3%,rgba(173,244,255,.7),transparent 29%),radial-gradient(circle at 5% 94%,rgba(254,244,156,.68),transparent 34%),linear-gradient(150deg,#fbfaf7 0%,#efefeb 58%,#e8ebec 100%)}
+    .film:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    .brandbar{position:absolute;z-index:60;top:68px;left:70px;right:70px;display:flex;align-items:center}
+    .brandbar img{width:64px;height:64px;border-radius:16px;box-shadow:0 10px 24px rgba(31,42,46,.17)}
+    .brand-name{margin-left:17px;font-size:30px;line-height:1;font-weight:780;letter-spacing:-.04em}
+    .for-mac{margin-left:auto;padding:11px 18px 9px;border:1px solid rgba(24,32,36,.18);border-radius:999px;font-family:"Avenir Next Condensed",sans-serif;font-size:18px;font-weight:760;letter-spacing:.13em}
+    .progress{position:absolute;z-index:70;left:70px;right:70px;bottom:47px;height:4px;overflow:hidden;border-radius:9px;background:rgba(24,32,36,.1)}
+    .progress:after{content:"";display:block;width:100%;height:100%;background:var(--ink);transform-origin:left;animation:progress var(--duration) linear both}
+    @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+    .scene{position:absolute;inset:0;opacity:0}
+    .intro{animation:introScene var(--duration) linear both}
+    .pin-scene{animation:pinScene var(--duration) linear both}
+    .sort-scene{animation:sortScene var(--duration) linear both}
+    .format-scene{animation:formatScene var(--duration) linear both}
+    .end-scene{animation:endScene var(--duration) linear both}
+    @keyframes introScene{0%,13%{opacity:1}17%,100%{opacity:0}}
+    @keyframes pinScene{0%,12%{opacity:0}16%,38%{opacity:1}42%,100%{opacity:0}}
+    @keyframes sortScene{0%,37%{opacity:0}41%,61%{opacity:1}65%,100%{opacity:0}}
+    @keyframes formatScene{0%,60%{opacity:0}64%,82%{opacity:1}86%,100%{opacity:0}}
+    @keyframes endScene{0%,81%{opacity:0}86%,100%{opacity:1}}
+
+    .intro h1{position:absolute;z-index:3;top:240px;left:72px;right:72px;margin:0;font-size:96px;line-height:1.08;font-weight:840;letter-spacing:-.065em;animation:introTitle var(--duration) cubic-bezier(.2,.8,.2,1) both}
+    .marker{position:relative;z-index:0;display:inline-block}
+    .marker:after{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;bottom:3px;height:26px;border-radius:8px;background:#f8db46;transform:rotate(-1deg)}
+    .intro-copy{position:absolute;z-index:3;top:490px;left:76px;right:76px;margin:0;color:var(--muted);font-size:31px;line-height:1.5;font-weight:600;animation:introCopy var(--duration) ease both}
+    @keyframes introTitle{0%{opacity:0;transform:translateY(42px)}4%,13%{opacity:1;transform:none}17%,100%{opacity:0;transform:translateY(-24px)}}
+    @keyframes introCopy{0%,2%{opacity:0;transform:translateY(24px)}6%,13%{opacity:1;transform:none}17%,100%{opacity:0}}
+
+    .stage{position:absolute;left:72px;right:72px;top:570px;height:1000px;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:52px;background:radial-gradient(circle at 72% 2%,rgba(255,255,255,.86),transparent 29%),linear-gradient(145deg,#d7e2e3 0%,#aabcc0 54%,#87989d 100%);box-shadow:0 42px 100px rgba(40,55,61,.22),inset 0 0 0 1px rgba(27,35,39,.06)}
+    .intro .stage{animation:stageIn var(--duration) cubic-bezier(.2,.85,.2,1) both}
+    @keyframes stageIn{0%{opacity:0;transform:translateY(80px) scale(.94)}6%,13%{opacity:1;transform:none}17%,100%{opacity:0;transform:translateY(-30px)}}
+    .desktop-menu{position:absolute;z-index:2;top:0;left:0;right:0;height:48px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.08);background:rgba(244,247,247,.76);color:rgba(0,0,0,.63);font-size:15px;font-weight:680;backdrop-filter:blur(18px)}
+    .dock{position:absolute;z-index:18;left:50%;bottom:28px;transform:translateX(-50%);height:82px;padding:11px 14px;display:flex;gap:10px;border:1px solid rgba(255,255,255,.48);border-radius:25px;background:rgba(235,241,242,.58);box-shadow:0 18px 38px rgba(30,45,50,.19);backdrop-filter:blur(20px)}
+    .dock i,.dock img{width:58px;height:58px;border-radius:15px}.dock i:nth-child(1){background:linear-gradient(145deg,#78caff,#368bc8)}.dock i:nth-child(2){background:linear-gradient(145deg,#ffca66,#f47b51)}.dock i:nth-child(4){background:linear-gradient(145deg,#90e89f,#31a765)}
+
+    .sticky{position:absolute;z-index:5;width:370px;aspect-ratio:3/2;display:grid;grid-template-rows:20% 63% 17%;overflow:hidden;border:1px solid rgba(0,0,0,.26);border-radius:15px;color:rgba(0,0,0,.76);box-shadow:0 17px 36px rgba(32,44,49,.17)}
+    .sticky.yellow{background:var(--yellow)}.sticky.blue{background:var(--blue)}.sticky.mint{background:var(--mint)}.sticky.pink{background:var(--pink)}
+    .sticky.large{width:650px;border-radius:26px;box-shadow:0 28px 65px rgba(32,44,49,.21)}
+    .note-toolbar{display:flex;align-items:center;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.12);color:rgba(0,0,0,.58)}
+    .large .note-toolbar{padding:0 24px}
+    .tool-spacer{flex:1}.tool-icon{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .large .tool-icon{width:40px;height:40px}.arrange-tool{margin-right:12px}.large .arrange-tool{margin-right:20px}
+    .color-dots{display:flex;align-items:center;gap:9px;margin-right:13px}.color-dots i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+    .large .color-dots{gap:13px;margin-right:22px}.large .color-dots i{width:25px;height:25px}
+    .color-dots i:nth-child(1){background:#fdea3d}.color-dots i:nth-child(2){background:#89f1ff}.color-dots i:nth-child(3){background:#83fe83}.color-dots i:nth-child(4){background:#ffb3b2}
+    .note-content{padding:18px 22px;font-size:20px;line-height:1.52;letter-spacing:-.01em;overflow:hidden}.large .note-content{padding:28px 36px;font-size:31px;line-height:1.55}
+    .content-title{margin-bottom:8px;font-weight:720}.large .content-title{margin-bottom:12px}.text-line{display:flex;gap:10px;align-items:flex-start;margin:5px 0}.large .text-line{gap:14px;margin:8px 0}
+    .note-footer{display:flex;align-items:center;gap:14px;padding:0 16px;border-top:1px solid rgba(0,0,0,.12);color:rgba(0,0,0,.54)}.large .note-footer{gap:24px;padding:0 26px}
+    .note-footer b{font-size:22px}.large .note-footer b{font-size:34px}.footer-icon{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.large .footer-icon{width:36px;height:36px}
+    .saved{margin-left:auto;font-size:17px}.large .saved{font-size:26px}.active-tool{color:rgba(0,0,0,.9);filter:drop-shadow(0 0 5px rgba(255,255,255,.4))}
+    .pin-on{fill:currentColor}.strike{text-decoration:line-through;opacity:.55}.level-1{padding-left:30px}.level-2{padding-left:62px}.large .level-1{padding-left:45px}.large .level-2{padding-left:92px}
+    .selected{outline:3px solid rgba(0,122,255,.92);outline-offset:2px}
+
+    .intro .one{left:65px;top:110px;transform:rotate(-3deg)}.intro .two{right:65px;top:130px;transform:rotate(2deg)}.intro .three{left:120px;top:430px;transform:rotate(2deg)}.intro .four{right:80px;top:450px;transform:rotate(-2deg)}
+
+    .scene-title{position:absolute;z-index:8;top:215px;left:72px;right:72px;margin:0;font-size:86px;line-height:1.08;font-weight:840;letter-spacing:-.06em}
+    .format-scene .scene-title{font-size:72px;letter-spacing:-.055em}
+    .scene-copy{position:absolute;z-index:8;top:350px;left:76px;right:76px;color:var(--muted);font-size:29px;line-height:1.55;font-weight:610}
+    .feature-stage{position:absolute;left:72px;right:72px;top:505px;height:1055px;overflow:hidden;border-radius:50px;background:linear-gradient(145deg,#d7e2e3 0%,#aabcc0 54%,#87989d 100%);box-shadow:0 42px 100px rgba(36,50,56,.22)}
+
+    .wallpaper{position:absolute;inset:0}.wallpaper.a{background:radial-gradient(circle at 74% 14%,#fefcf6 0 8%,transparent 9%),linear-gradient(155deg,#d7edf3 0 53%,#78969e 54% 100%);animation:wallA var(--duration) cubic-bezier(.6,0,.25,1) both}.wallpaper.b{background:radial-gradient(circle at 25% 18%,#fff6d1 0 7%,transparent 8%),linear-gradient(145deg,#f0d7b8 0 52%,#917561 53% 100%);animation:wallB var(--duration) cubic-bezier(.6,0,.25,1) both}
+    @keyframes wallA{0%,20%{transform:translateX(0)}25%,100%{transform:translateX(-100%)}}@keyframes wallB{0%,20%{transform:translateX(100%)}25%,100%{transform:translateX(0)}}
+    .desk-shape{position:absolute;width:105px;height:105px;border-radius:24px;background:rgba(255,255,255,.68);box-shadow:0 16px 32px rgba(33,47,52,.14);backdrop-filter:blur(12px)}.desk-shape.s1{left:105px;top:145px}.desk-shape.s2{right:125px;top:240px}.desk-shape.s3{left:180px;bottom:175px}
+    .single-pin-note{left:143px;top:300px;animation:singleNote var(--duration) cubic-bezier(.2,.85,.2,1) both}
+    @keyframes singleNote{0%,14%{opacity:0;transform:translateY(70px) scale(.9)}18%,27%{opacity:1;transform:none}30%,100%{opacity:0;transform:translateY(-25px) scale(.95)}}
+    .pin-off-icon{animation:pinOff var(--duration) steps(1,end) both}.pin-filled-icon{position:absolute;right:63px;opacity:0;animation:pinFilled var(--duration) steps(1,end) both}
+    @keyframes pinOff{0%,20%{opacity:1}21%,100%{opacity:0}}@keyframes pinFilled{0%,20%{opacity:0}21%,100%{opacity:1}}
+    .cursor{position:absolute;z-index:30;width:29px;height:39px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.22))}.cursor:before{content:"";position:absolute;width:0;height:0;border-top:32px solid #fff;border-right:21px solid transparent;transform:rotate(-18deg);filter:drop-shadow(0 0 1px #222)}
+    .pin-cursor{right:154px;top:338px;animation:pinCursor var(--duration) ease both}@keyframes pinCursor{0%,16%{opacity:0;transform:translate(100px,70px)}18%{opacity:1;transform:translate(35px,25px)}20%{transform:translate(0,0) scale(.84)}22%,25%{opacity:1;transform:none}27%,100%{opacity:0}}
+    .space-dots{position:absolute;z-index:13;left:50%;bottom:36px;transform:translateX(-50%);display:flex;gap:12px}.space-dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.58)}.space-dots i:last-child{animation:dotActive var(--duration) steps(1,end) both}@keyframes dotActive{0%,22%{background:rgba(255,255,255,.58);transform:scale(1)}23%,100%{background:#fff;transform:scale(1.45)}}
+    .single-label,.group-label{position:absolute;z-index:25;left:50%;bottom:122px;transform:translateX(-50%);padding:16px 23px;border-radius:16px;background:rgba(24,31,34,.9);color:white;font-size:21px;font-weight:700;box-shadow:0 13px 35px rgba(25,32,35,.24)}
+    .single-label{animation:singleLabel var(--duration) ease both}@keyframes singleLabel{0%,17%{opacity:0;transform:translate(-50%,16px)}20%,27%{opacity:1;transform:translate(-50%,0)}30%,100%{opacity:0}}
+    .group-wrap{position:absolute;inset:0;animation:groupIn var(--duration) cubic-bezier(.2,.85,.2,1) both}@keyframes groupIn{0%,26%{opacity:0;transform:translateY(55px)}30%,38%{opacity:1;transform:none}42%,100%{opacity:0}}
+    .group-wrap .sticky{width:330px}.group-wrap .g1{left:110px;top:165px}.group-wrap .g2{right:110px;top:190px}.group-wrap .g3{left:300px;top:470px}
+    .group-wrap .note-content{font-size:18px;padding:16px 19px}.group-wrap .note-toolbar{padding:0 11px}.group-wrap .tool-icon{width:24px;height:24px}.group-wrap .color-dots{gap:7px;margin-right:10px}.group-wrap .color-dots i{width:13px;height:13px}.group-wrap .note-footer{padding:0 14px}.group-wrap .saved{font-size:15px}.group-label{animation:groupLabel var(--duration) ease both}@keyframes groupLabel{0%,28%{opacity:0;transform:translate(-50%,16px)}31%,38%{opacity:1;transform:translate(-50%,0)}42%,100%{opacity:0}}
+
+    .sort-stage .sticky{width:360px}.sort-stage .s1{animation:sortN1 var(--duration) cubic-bezier(.72,0,.18,1) both}.sort-stage .s2{animation:sortN2 var(--duration) cubic-bezier(.72,0,.18,1) both}.sort-stage .s3{animation:sortN3 var(--duration) cubic-bezier(.72,0,.18,1) both}.sort-stage .s4{animation:sortN4 var(--duration) cubic-bezier(.72,0,.18,1) both}
+    @keyframes sortN1{0%,48%{transform:translate(55px,120px) rotate(-8deg)}55%,65%,100%{transform:translate(70px,115px) rotate(0)}}@keyframes sortN2{0%,48%{transform:translate(505px,230px) rotate(7deg)}55%,65%,100%{transform:translate(505px,115px) rotate(0)}}@keyframes sortN3{0%,48%{transform:translate(170px,620px) rotate(6deg)}55%,65%,100%{transform:translate(70px,420px) rotate(0)}}@keyframes sortN4{0%,48%{transform:translate(438px,590px) rotate(-9deg)}55%,65%,100%{transform:translate(505px,420px) rotate(0)}}
+    .sort-stage .note-content{font-size:18px;padding:16px 20px}.sort-stage .note-toolbar{padding:0 12px}.sort-stage .tool-icon{width:25px;height:25px}.sort-stage .color-dots{gap:7px;margin-right:10px}.sort-stage .color-dots i{width:14px;height:14px}.sort-stage .saved{font-size:15px}
+    .arrange-ring{position:absolute;z-index:25;left:58px;top:108px;width:54px;height:54px;border:4px solid #0a84ff;border-radius:14px;box-shadow:0 0 0 8px rgba(10,132,255,.12);animation:ringPulse var(--duration) ease both}@keyframes ringPulse{0%,41%{opacity:0;transform:scale(.7)}44%,51%{opacity:1;transform:scale(1)}54%,100%{opacity:0;transform:scale(1.1)}}
+    .sort-cursor{left:88px;top:158px;animation:sortCursor var(--duration) ease both}@keyframes sortCursor{0%,42%{opacity:0;transform:translate(110px,90px)}45%{opacity:1;transform:translate(35px,25px)}49%{opacity:1;transform:translate(0,0) scale(.84)}52%,56%{opacity:1;transform:none}60%,100%{opacity:0}}
+    .sort-label{position:absolute;z-index:24;left:50%;bottom:118px;transform:translateX(-50%);padding:16px 23px;border-radius:16px;background:rgba(24,31,34,.9);color:white;font-size:21px;font-weight:700;box-shadow:0 13px 35px rgba(25,32,35,.24);animation:sortLabel var(--duration) ease both}@keyframes sortLabel{0%,43%{opacity:0;transform:translate(-50%,15px)}47%,61%{opacity:1;transform:translate(-50%,0)}65%,100%{opacity:0}}
+
+    .format-note{left:143px;top:170px;animation:formatNote var(--duration) cubic-bezier(.2,.85,.2,1) both}@keyframes formatNote{0%,61%{opacity:0;transform:translateY(70px) scale(.92)}66%,82%{opacity:1;transform:none}86%,100%{opacity:0;transform:translateY(-20px)}}
+    .format-note .note-content{padding:16px 30px;font-size:24px;line-height:1.25}.format-note .content-title{margin-bottom:6px;font-size:30px}.format-note .text-line{margin:2px 0}.format-note .format-badge{display:inline-block;margin-left:10px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.48);font-size:16px;font-weight:700;color:rgba(0,0,0,.52)}
+    .format-note .note-footer .active-tool{padding:5px;border-radius:9px;background:rgba(255,255,255,.42)}
+    .format-callout{position:absolute;z-index:22;right:105px;bottom:115px;display:flex;gap:12px;animation:formatCallout var(--duration) ease both}.format-callout span{padding:13px 19px;border:1px solid rgba(24,32,36,.14);border-radius:999px;background:rgba(255,255,255,.72);font-size:20px;font-weight:700;box-shadow:0 12px 30px rgba(24,32,36,.1)}@keyframes formatCallout{0%,68%{opacity:0;transform:translateY(22px)}72%,82%{opacity:1;transform:none}86%,100%{opacity:0}}
+
+    .endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}.orbit{position:absolute;top:230px;width:600px;height:600px;border:1px solid rgba(24,32,36,.09);border-radius:50%;animation:orbitIn var(--duration) ease both}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(24,32,36,.09);border-radius:50%}.orbit:before{inset:75px}.orbit:after{inset:155px}@keyframes orbitIn{0%,82%{opacity:0;transform:scale(.7) rotate(-25deg)}89%,100%{opacity:1;transform:scale(1) rotate(0)}}
+    .final-icon{position:absolute;z-index:4;top:365px;width:300px;height:300px;border-radius:70px;box-shadow:0 35px 80px rgba(28,39,43,.24);animation:endIn var(--duration) cubic-bezier(.18,.9,.2,1) both}.final-title{position:absolute;top:785px;margin:0;font-size:108px;line-height:1;font-weight:840;letter-spacing:-.07em;animation:endText var(--duration) ease both}.final-copy{position:absolute;top:925px;margin:0;color:#445055;font-size:34px;line-height:1.6;font-weight:640;animation:endText var(--duration) ease both}.final-copy strong{color:var(--ink)}
+    .links{position:absolute;top:1165px;width:900px;display:grid;gap:18px;animation:linksIn var(--duration) cubic-bezier(.2,.8,.2,1) both}.link-card{padding:24px 28px;border:1px solid rgba(24,32,36,.12);border-radius:22px;background:rgba(255,255,255,.78);color:var(--ink);font-family:"Avenir Next Condensed","PingFang SC",sans-serif;font-size:29px;font-weight:710;letter-spacing:-.01em;box-shadow:0 18px 45px rgba(24,32,36,.09)}.link-card strong{display:inline-block;width:110px;color:var(--muted);font-family:"PingFang SC",sans-serif;font-size:24px}.final-tags{position:absolute;top:1395px;display:flex;gap:16px;animation:linksIn var(--duration) cubic-bezier(.2,.8,.2,1) both}.final-tags span{padding:14px 21px;border:1px solid rgba(24,32,36,.16);border-radius:999px;color:#3f4a4f;font-size:22px;font-weight:650}
+    @keyframes endIn{0%,82%{opacity:0;transform:translateY(80px) scale(.65) rotate(-8deg)}89%,100%{opacity:1;transform:none}}@keyframes endText{0%,84%{opacity:0;transform:translateY(24px)}90%,100%{opacity:1;transform:none}}@keyframes linksIn{0%,87%{opacity:0;transform:translateY(38px)}93%,100%{opacity:1;transform:none}}
+    html.rendering *,html.rendering *:before,html.rendering *:after{animation-play-state:paused!important}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-arrange" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M14 4h7v7M14 20h7v-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6M12 14v7"/></symbol>
+    <symbol id="i-pin-fill" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6M12 14v7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 5"/></symbol>
+    <symbol id="i-bullets" viewBox="0 0 24 24"><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></symbol>
+    <symbol id="i-todo" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="m3.8 12 1.2 1.3L7.4 10M10 6h10M10 12h10M10 18h10"/></symbol>
+  </svg>
+  <main class="film">
+    <header class="brandbar"><img src="../Assets/Deskbit-icon.png" alt="Deskbit"><span class="brand-name">Deskbit</span><span class="for-mac">DESIGNED FOR MAC</span></header>
+    <div class="progress"></div>
+
+    <section class="scene intro">
+      <h1>上一篇讲了为什么做，<br><span class="marker">这次直接看怎么用</span></h1>
+      <p class="intro-copy">三个动作，把写下的事从「记住」变成「看见」</p>
+      <div class="stage">
+        <div class="desktop-menu"><span>● Deskbit</span><span>⌃⌥　9:41</span></div>
+        <article class="sticky yellow one"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">今天</div><div class="text-line">☐ 回复用户反馈</div><div class="text-line">☐ 更新官网</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <article class="sticky blue two"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">会议</div><div class="text-line">• 17:00 设计评审</div><div class="text-line level-1">∘ 准备展示稿</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <article class="sticky mint three"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">别忘了</div><div class="text-line">☐ 取快递</div><div class="text-line">☐ 给家里回电话</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <article class="sticky pink four"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">一个想法</div><div class="text-line">• 把重要的事放在看得见的地方</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <div class="dock"><i></i><i></i><img src="../Assets/Deskbit-icon.png" alt=""><i></i></div>
+      </div>
+    </section>
+
+    <section class="scene pin-scene">
+      <h2 class="scene-title">先把重要的留下</h2>
+      <p class="scene-copy">单张置顶后，切到另一个桌面空间也不会消失；同类便签还能框选后一起置顶。</p>
+      <div class="feature-stage">
+        <div class="wallpaper a"><i class="desk-shape s1"></i><i class="desk-shape s2"></i><i class="desk-shape s3"></i></div><div class="wallpaper b"><i class="desk-shape s1"></i><i class="desk-shape s2"></i><i class="desk-shape s3"></i></div>
+        <article class="sticky large mint single-pin-note"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon pin-off-icon"><use href="#i-pin"/></svg><svg class="tool-icon pin-on pin-filled-icon"><use href="#i-pin-fill"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">今天最重要的三件事</div><div class="text-line">☑ 完成深度工作</div><div class="text-line">☐ 把关键任务做完</div><div class="text-line">☐ 记下突然出现的灵感</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已置顶并保存</span></div></article>
+        <div class="cursor pin-cursor"></div><div class="single-label">点击图钉 · 单张置顶</div><div class="space-dots"><i></i><i></i></div>
+        <div class="group-wrap">
+          <article class="sticky yellow selected g1"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon pin-on"><use href="#i-pin-fill"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">本周计划</div><div>☐ 发布新版本</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已置顶</span></div></article>
+          <article class="sticky blue selected g2"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon pin-on"><use href="#i-pin-fill"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">会议</div><div>• 准备展示稿</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已置顶</span></div></article>
+          <article class="sticky pink selected g3"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon pin-on"><use href="#i-pin-fill"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">别忘了</div><div>☐ 回复用户反馈</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已置顶</span></div></article>
+        </div>
+        <div class="group-label">同类便签 · 框选后一起置顶</div>
+      </div>
+    </section>
+
+    <section class="scene sort-scene">
+      <h2 class="scene-title">写着写着，桌面会乱</h2>
+      <p class="scene-copy">不用一张张拖。点一下左上角，散落的便签自动排好。</p>
+      <div class="feature-stage sort-stage">
+        <div class="desktop-menu"><span>● Deskbit</span><span>⌃⌥　9:41</span></div>
+        <article class="sticky yellow s1"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">本周计划</div><div>☐ 梳理产品介绍</div><div>☐ 更新官网</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <article class="sticky blue s2"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">灵感</div><div>• 桌面永远看得见</div><div>• 安静，不打扰</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <article class="sticky mint s3"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">今天</div><div>☐ 回复邮件</div><div>☐ 预约会议</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <article class="sticky pink s4"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title">别忘了</div><div>• 周五前提交</div><div>• 备份笔记</div></div><div class="note-footer"><b>B</b><svg class="footer-icon"><use href="#i-bullets"/></svg><svg class="footer-icon"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <div class="arrange-ring"></div><div class="cursor sort-cursor"></div><div class="sort-label">点一下 · 自动排好</div>
+      </div>
+    </section>
+
+    <section class="scene format-scene">
+      <h2 class="scene-title">桌面整齐了，内容也要清楚</h2>
+      <p class="scene-copy">加粗重点、勾掉待办，再用多级分段把大任务拆开。</p>
+      <div class="feature-stage">
+        <div class="desktop-menu"><span>● Deskbit</span><span>⌃⌥　9:41</span></div>
+        <article class="sticky large green mint format-note"><div class="note-toolbar"><svg class="tool-icon arrange-tool"><use href="#i-arrange"/></svg><span class="tool-spacer"></span><span class="color-dots"><i></i><i></i><i></i><i></i></span><svg class="tool-icon"><use href="#i-plus"/></svg><svg class="tool-icon"><use href="#i-pin"/></svg><svg class="tool-icon"><use href="#i-check"/></svg></div><div class="note-content"><div class="content-title"><strong>Deskbit 发布清单</strong><span class="format-badge">加粗</span></div><div class="text-line">☐ 完成产品录屏</div><div class="text-line strike">☑ 核对官网文案</div><div class="text-line">• 发布素材</div><div class="text-line level-1">∘ 小红书视频</div><div class="text-line level-2">▪ 封面与正文</div></div><div class="note-footer"><b class="active-tool">B</b><svg class="footer-icon active-tool"><use href="#i-bullets"/></svg><svg class="footer-icon active-tool"><use href="#i-todo"/></svg><span class="saved">已保存</span></div></article>
+        <div class="format-callout"><span>强调重点</span><span>勾掉待办</span><span>拆分层级</span></div>
+      </div>
+    </section>
+
+    <section class="scene end-scene"><div class="endcard"><div class="orbit"></div><img class="final-icon" src="../Assets/Deskbit-icon.png" alt="Deskbit"><h2 class="final-title">Deskbit</h2><p class="final-copy"><strong>不是更复杂的任务管理器</strong><br>只是让写下的事更难被忘记</p><div class="links"><div class="link-card"><strong>官网</strong>deskbit.tonyjianchina.chatgpt.site</div><div class="link-card"><strong>GitHub</strong>github.com/tonyjianchina/Deskbit</div></div><div class="final-tags"><span>置顶跨空间</span><span>一键排整齐</span><span>富文本待办</span></div></div></section>
+  </main>
+  <script>
+    document.documentElement.classList.add("rendering");
+    window.seek=(milliseconds)=>{for(const animation of document.getAnimations()){animation.pause();animation.currentTime=milliseconds}return document.getAnimations().length};
+    window.seek(0);
+  </script>
+</body>
+</html>
