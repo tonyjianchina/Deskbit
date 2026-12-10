@@ -518,17 +518,6 @@
     }
     .step h3 { margin: 3px 0 6px; font-size: 17px; letter-spacing: -.018em; }
     .step p { margin: 0; color: #656b6f; font-size: 15px; line-height: 1.65; }
-    .system-paths { display: grid; gap: 10px; margin-top: 14px; }
-    .system-path {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #eceeef;
-      color: #4e5458;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .system-path strong { color: #25292b; }
-
     .site-footer {
       display: flex;
       align-items: center;
@@ -614,7 +603,7 @@
     <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="nav.main">
       <a href="#features"><span data-i18n="nav.features">Why Deskbit</span></a>
       <a href="#install"><span data-i18n="nav.install">How to install</span></a>
-      <a class="nav-download" href="https://github.com/tonyjianchina/Deskbit/releases/latest/download/Deskbit-macOS-universal.dmg"><span data-i18n="nav.download">Download</span></a>
+      <a class="nav-download" href="https://deskbit.tonyjianchina.chatgpt.site/Deskbit-v1.3.1-macOS-universal.dmg"><span data-i18n="nav.download">Download</span></a>
       <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria-label="nav.language" hidden>
         <button type="button" lang="zh-CN" data-locale="zh-CN" aria-pressed="false">中文</button>
         <button type="button" lang="en" data-locale="en" aria-pressed="true">English</button>
@@ -633,7 +622,7 @@
         <p class="intro"><span data-i18n="hero.intro">Jot down a task and keep it on your desktop. Pin it when you need it, and tidy up your notes with a click.</span>
         </p>
         <div class="actions">
-          <a class="button" href="https://github.com/tonyjianchina/Deskbit/releases/latest/download/Deskbit-macOS-universal.dmg">
+          <a class="button" href="https://deskbit.tonyjianchina.chatgpt.site/Deskbit-v1.3.1-macOS-universal.dmg">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.18-1.11 2.96-.74.84-1.95 1.48-2.99 1.4-.13-1.09.38-2.22 1.03-2.93.73-.8 1.98-1.38 3.07-1.43ZM20.16 17.25c-.56 1.28-.82 1.85-1.55 2.98-1.01 1.56-2.44 3.5-4.2 3.52-1.56.02-1.97-1.03-4.09-1.02-2.12.01-2.57 1.04-4.13 1.02-1.76-.02-3.11-1.77-4.12-3.33C-.77 16.05-1.07 10.9.68 8.13a6.31 6.31 0 0 1 5.07-3.08c1.88 0 3.06 1.04 4.61 1.04 1.5 0 2.42-1.05 4.59-1.05 1.64 0 3.38.9 4.63 2.44-4.07 2.23-3.41 8.04.58 9.77Z"/></svg>
             <span data-i18n="hero.download">Download free for Mac</span>
           </a>
@@ -725,8 +714,8 @@
         <div class="install-copy">
           <p class="section-kicker"><span data-i18n="nav.install">How to install</span></p>
           <h2><span data-i18n="install.title">Make room<br>for today.</span></h2>
-          <p><span data-i18n="install.intro">Free to download. Requires macOS 11 or later.</span></p>
-          <a class="button" href="https://github.com/tonyjianchina/Deskbit/releases/latest/download/Deskbit-macOS-universal.dmg">
+          <p><span data-i18n="install.intro">Deskbit v1.3.1 is signed with Apple Developer ID and notarized by Apple. Requires macOS 11 or later.</span></p>
+          <a class="button" href="https://deskbit.tonyjianchina.chatgpt.site/Deskbit-v1.3.1-macOS-universal.dmg">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.18-1.11 2.96-.74.84-1.95 1.48-2.99 1.4-.13-1.09.38-2.22 1.03-2.93.73-.8 1.98-1.38 3.07-1.43ZM20.16 17.25c-.56 1.28-.82 1.85-1.55 2.98-1.01 1.56-2.44 3.5-4.2 3.52-1.56.02-1.97-1.03-4.09-1.02-2.12.01-2.57 1.04-4.13 1.02-1.76-.02-3.11-1.77-4.12-3.33C-.77 16.05-1.07 10.9.68 8.13a6.31 6.31 0 0 1 5.07-3.08c1.88 0 3.06 1.04 4.61 1.04 1.5 0 2.42-1.05 4.59-1.05 1.64 0 3.38.9 4.63 2.44-4.07 2.23-3.41 8.04.58 9.77Z"/></svg>
             <span data-i18n="install.download">Download Deskbit</span>
           </a>
@@ -735,21 +724,11 @@
         <div class="steps">
           <article class="step">
             <span class="step-number">1</span>
-            <div><h3><span data-i18n="install.unzipTitle">Open the DMG</span></h3><p><span data-i18n="install.unzipBody">Open the downloaded DMG, drag Deskbit into Applications, then launch it from Applications.</span></p></div>
+            <div><h3><span data-i18n="install.unzipTitle">Open the DMG</span></h3><p><span data-i18n="install.unzipBody">Open the downloaded DMG and drag Deskbit into Applications.</span></p></div>
           </article>
           <article class="step">
             <span class="step-number">2</span>
-            <div><h3><span data-i18n="install.doneTitle">Click “Done”</span></h3><p><span data-i18n="install.doneBody">If you see the “Deskbit Not Opened” message, click “Done”.</span></p></div>
-          </article>
-          <article class="step">
-            <span class="step-number">3</span>
-            <div>
-              <h3><span data-i18n="install.allowTitle">Allow the app to open</span></h3>
-              <div class="system-paths">
-                <div class="system-path"><strong><span data-i18n="install.newVersion">macOS 13 or later</span></strong><br><span data-i18n="install.newPath">System Settings → Privacy &amp; Security → click “Open Anyway” in the Security section.</span></div>
-                <div class="system-path"><strong><span data-i18n="install.oldVersion">macOS 11–12</span></strong><br><span data-i18n="install.oldPath">System Preferences → Security &amp; Privacy → General → click “Open Anyway”.</span></div>
-              </div>
-            </div>
+            <div><h3><span data-i18n="install.launchTitle">Open Deskbit</span></h3><p><span data-i18n="install.launchBody">Open Deskbit from Applications.</span></p></div>
           </article>
         </div>
       </div>
@@ -806,17 +785,12 @@
     "features.autosave": "自动保存",
     "features.telemetry": "无广告与遥测",
     "install.title": "把今天的事，\n放到眼前。",
-    "install.intro": "免费下载，支持 macOS 11 或更高版本。",
+    "install.intro": "Deskbit v1.3.1 已通过 Apple Developer ID 签名和 Apple 公证，支持 macOS 11 或更高版本。",
     "install.download": "下载 Deskbit",
     "install.unzipTitle": "打开 DMG",
-    "install.unzipBody": "打开下载的 DMG，将 Deskbit 拖入“应用程序”文件夹，然后从“应用程序”启动 Deskbit。",
-    "install.doneTitle": "点击“完成”",
-    "install.doneBody": "看到“未打开 Deskbit”提示后，点击“完成”。",
-    "install.allowTitle": "在系统设置中允许打开",
-    "install.newVersion": "macOS 13 或更高版本",
-    "install.newPath": "系统设置 → 隐私与安全性 → 在安全性区域点击“仍要打开”。",
-    "install.oldVersion": "macOS 11–12",
-    "install.oldPath": "系统偏好设置 → 安全性与隐私 → 通用 → 点击“仍要打开”。",
+    "install.unzipBody": "打开下载的 DMG，将 Deskbit 拖入“应用程序”文件夹。",
+    "install.launchTitle": "打开 Deskbit",
+    "install.launchBody": "从“应用程序”文件夹打开 Deskbit。",
     "footer.source": "查看源码",
     "footer.feedback": "反馈问题"
   },
@@ -862,17 +836,12 @@
     "features.autosave": "Autosaved",
     "features.telemetry": "No ads or telemetry",
     "install.title": "Make room\nfor today.",
-    "install.intro": "Free to download. Requires macOS 11 or later.",
+    "install.intro": "Deskbit v1.3.1 is signed with Apple Developer ID and notarized by Apple. Requires macOS 11 or later.",
     "install.download": "Download Deskbit",
     "install.unzipTitle": "Open the DMG",
-    "install.unzipBody": "Open the downloaded DMG, drag Deskbit into Applications, then launch it from Applications.",
-    "install.doneTitle": "Click “Done”",
-    "install.doneBody": "If you see the “Deskbit Not Opened” message, click “Done”.",
-    "install.allowTitle": "Allow the app to open",
-    "install.newVersion": "macOS 13 or later",
-    "install.newPath": "System Settings → Privacy & Security → click “Open Anyway” in the Security section.",
-    "install.oldVersion": "macOS 11–12",
-    "install.oldPath": "System Preferences → Security & Privacy → General → click “Open Anyway”.",
+    "install.unzipBody": "Open the downloaded DMG and drag Deskbit into Applications.",
+    "install.launchTitle": "Open Deskbit",
+    "install.launchBody": "Open Deskbit from Applications.",
     "footer.source": "Source code",
     "footer.feedback": "Report an issue"
   }

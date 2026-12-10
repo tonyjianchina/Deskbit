@@ -6,6 +6,14 @@
     <description>Deskbit app updates</description>
     <language>en</language>
     <item>
+      <title>Deskbit 1.3.1</title>
+      <pubDate>Thu, 10 Dec 2026 03:02:05 +0000</pubDate>
+      <sparkle:version>30</sparkle:version>
+      <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>11.0.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/tonyjianchina/Deskbit/releases/download/v1.3.1/Deskbit-v1.3.1-macOS-universal.dmg" type="application/octet-stream" sparkle:edSignature="VD97TXEK0ol056Z0QO12WYb1IQe75uM+HIcZlXbwNru4VZiVCsCe/m1dQc1iL7Uz2/CR34iFi/+MqYQjUgaUCA==" length="1669373" />
+    </item>
+    <item>
       <title>Deskbit 1.3.0</title>
       <pubDate>Mon, 28 Sep 2026 12:13:00 +0000</pubDate>
       <sparkle:version>27</sparkle:version>

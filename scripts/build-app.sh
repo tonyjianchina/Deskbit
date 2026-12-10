@@ -3,6 +3,7 @@ set -euo pipefail
 
 project_dir="${0:A:h:h}"
 configuration="${1:-release}"
+minimum_macos="11.0"
 app_dir="$project_dir/dist/Deskbit.app"
 contents_dir="$app_dir/Contents"
 marketing_version="${MARKETING_VERSION:-1.2.2}"
@@ -42,12 +43,17 @@ if [[ -d "$sparkle_framework" ]]; then
 fi
 
 if [[ "$configuration" == "release" ]]; then
-  swift build -c release --arch arm64 "${swift_build_flags[@]}"
-  arm_binary="$(swift build -c release --arch arm64 --show-bin-path "${swift_build_flags[@]}")/Deskbit"
-  swift build -c release --arch x86_64 "${swift_build_flags[@]}"
-  intel_binary="$(swift build -c release --arch x86_64 --show-bin-path "${swift_build_flags[@]}")/Deskbit"
-  lipo -create "$arm_binary" "$intel_binary" -output "$contents_dir/MacOS/Deskbit"
-  resource_bundle="${arm_binary:h}/Deskbit_Deskbit.bundle"
+  binaries=()
+  for arch in arm64 x86_64; do
+    # SwiftPM in Xcode 27 raises the default deployment target to macOS 12.
+    release_flags=(-c release --build-system native --arch "$arch"
+      --scratch-path "$project_dir/.build/$arch"
+      -Xswiftc -target -Xswiftc "$arch-apple-macosx$minimum_macos")
+    swift build "${release_flags[@]}" "${swift_build_flags[@]}"
+    binaries+=("$(swift build "${release_flags[@]}" --show-bin-path "${swift_build_flags[@]}")/Deskbit")
+  done
+  lipo -create "${binaries[@]}" -output "$contents_dir/MacOS/Deskbit"
+  resource_bundle="${binaries[1]:h}/Deskbit_Deskbit.bundle"
 else
   swift build -c "$configuration" "${swift_build_flags[@]}"
   binary_path="$(swift build -c "$configuration" --show-bin-path "${swift_build_flags[@]}")/Deskbit"
@@ -83,7 +89,7 @@ plutil -insert CFBundleShortVersionString -string "$marketing_version" "$content
 plutil -insert CFBundleVersion -string "$build_number" "$contents_dir/Info.plist"
 plutil -insert CFBundleDevelopmentRegion -string "en" "$contents_dir/Info.plist"
 plutil -insert CFBundleLocalizations -json '["en","zh-Hans"]' "$contents_dir/Info.plist"
-plutil -insert LSMinimumSystemVersion -string "11.0" "$contents_dir/Info.plist"
+plutil -insert LSMinimumSystemVersion -string "$minimum_macos" "$contents_dir/Info.plist"
 plutil -insert LSArchitecturePriority -json '["arm64","x86_64"]' "$contents_dir/Info.plist"
 plutil -insert LSUIElement -bool true "$contents_dir/Info.plist"
 plutil -insert NSUserNotificationAlertStyle -string "alert" "$contents_dir/Info.plist"
@@ -105,7 +111,8 @@ if [[ "$has_sparkle" == true ]]; then
   embedded_framework="$contents_dir/Frameworks/Sparkle.framework"
   while IFS= read -r nested_bundle; do
     codesign "${codesign_options[@]}" "$nested_bundle"
-  done < <(find "$embedded_framework/Versions" -depth -type d \( -name '*.xpc' -o -name '*.app' \) | sort)
+  done < <(find "$embedded_framework/Versions" -depth \
+    \( \( -type d \( -name '*.xpc' -o -name '*.app' \) \) -o \( -type f -name Autoupdate \) \) -print)
   codesign "${codesign_options[@]}" "$embedded_framework"
 fi
 
